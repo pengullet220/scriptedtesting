@@ -1,4 +1,4 @@
-﻿namespace EliteMMO.Scripted.Views
+namespace EliteMMO.Scripted.Views
 {
     using API;
     using System;
@@ -104,6 +104,11 @@
                             CheckDoor(closestWayPoint);
                         }
 
+                        if (navPathtarget[closestWayPoint].Contains("Target"))
+                        {
+                            SetTarget(closestWayPoint);
+                        }
+
                         if (navPathzone[closestWayPoint].Contains("Zoning"))
                         {
                             api.AutoFollow.IsAutoFollowing = false;
@@ -177,6 +182,15 @@
                 OpenDoor = false;
             }
         }
+        public void SetTarget(int navid)
+        {
+            var items = navPathtarget[navid].Split(';');
+            if (lastcommandtarget != items[1])
+            {
+                ScriptFarmDNC.TargetInfo.SetTarget(int.Parse(items[1]));
+                lastcommandtarget = items[1];
+            }
+        }
         private void SaveToolStripMenuItem_Click(object sender, EventArgs e)
         {
             bool exists = System.IO.Directory.Exists(Application.StartupPath + @"\nav");
@@ -229,6 +243,7 @@
                         Array.Resize(ref navPathdoor, ipos + 1);
                         Array.Resize(ref navPathzone, ipos + 1);
                         Array.Resize(ref navPathpause, ipos + 1);
+                        Array.Resize(ref navPathtarget, ipos + 1);
                         navPathX[ipos] = double.Parse(items[1]);
                         navPathZ[ipos] = double.Parse(items[2]);
                         navPathY[ipos] = ((items.Length == 3) ? 0 : double.Parse(items[3]));
@@ -236,6 +251,7 @@
                         navPathdoor[ipos] = "";
                         navPathzone[ipos] = "";
                         navPathpause[ipos] = "";
+                        navPathtarget[ipos] = "";
                         if (items.Length > 4)
                         {
                             for (int i = 4; i <= (items.Length -1); i++)
@@ -246,6 +262,8 @@
                                     navPathdoor[ipos] = items[i];
                                 if (items[i].Contains("Zoning"))
                                     navPathzone[ipos] = items[i];
+                                if (items[i].Contains("Target"))
+                                    navPathtarget[ipos] = items[i];
                                 //if (items[i].Contains("Pause"))
                                 //    navPathpause[ipos] = items[i];
                             }
@@ -336,6 +354,30 @@
                 }
                 WayPoints.Items.RemoveAt(index);
                 WayPoints.Items.Insert(index, old + $":Door;{ScriptFarmDNC.TargetInfo.ID}");
+            }
+        }
+        private void Target_Click(object sender, EventArgs e)
+        {
+            var index = WayPoints.SelectedIndex;
+            if (index == -1)
+            {
+                if (MainWindow.TESTMODE && MainWindow.STATUS.Contains(@":: Final Fantasy Not Found ::"))
+                {
+                    WayPoints.Items.Add($"WAYPOINT:{0}:{0}:{0}:Target;{"test"}");
+                }
+                else
+                    WayPoints.Items.Add($"WAYPOINT:{ScriptFarmDNC.PlayerInfo.X}:{ScriptFarmDNC.PlayerInfo.Z}:{ScriptFarmDNC.PlayerInfo.Y}:Target;{ScriptFarmDNC.TargetInfo.ID}");
+            }
+            else
+            {
+                var old = (string)WayPoints.Items[index];
+                if (old.Split(':').Length < 4)
+                {
+                    MessageBox.Show("Can't add Target Command to old nav Files.\nPlease convert first.");
+                    return;
+                }
+                WayPoints.Items.RemoveAt(index);
+                WayPoints.Items.Insert(index, old + $":Target;{ScriptFarmDNC.TargetInfo.ID}");
             }
         }
         private void removeNodeToolStripMenuItem_Click(object sender, EventArgs e)

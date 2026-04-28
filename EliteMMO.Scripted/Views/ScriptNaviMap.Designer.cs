@@ -1,4 +1,4 @@
-﻿namespace EliteMMO.Scripted.Views
+namespace EliteMMO.Scripted.Views
 {
     using API;
     using System;
@@ -23,8 +23,9 @@
         public bool[] navPathfirst = new bool[1];
         public string[] navPathdoor = new string[1];
         public string[] navPathzone = new string[1];
-        public string[] navPathpause = new string[1];
-        static float lastH = 0;
+  public string[] navPathpause = new string[1];
+  public string[] navPathtarget = new string[1];
+  static float lastH = 0;
         #endregion
         #endregion
         /// <summary> 
@@ -568,12 +569,42 @@
             this.groupBox7.TabStop = false;
             this.groupBox7.Visible = false;
             // 
+            // groupBox8
+            // 
+            this.groupBox8.Controls.Add(this.label9);
+            this.groupBox8.Controls.Add(this.TargetButton);
+            this.groupBox8.Location = new System.Drawing.Point(86, 88);
+            this.groupBox8.Name = "groupBox8";
+            this.groupBox8.Size = new System.Drawing.Size(86, 61);
+            this.groupBox8.TabIndex = 42;
+            this.groupBox8.TabStop = false;
+            // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.Location = new System.Drawing.Point(6, 16);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(62, 13);
+            this.label9.TabIndex = 23;
+            this.label9.Text = "Add Target.";
+            // 
+            // TargetButton
+            // 
+            this.TargetButton.Location = new System.Drawing.Point(5, 32);
+            this.TargetButton.Name = "TargetButton";
+            this.TargetButton.Size = new System.Drawing.Size(75, 23);
+            this.TargetButton.TabIndex = 24;
+            this.TargetButton.Text = "Add Target";
+            this.TargetButton.UseVisualStyleBackColor = true;
+            this.TargetButton.Click += new System.EventHandler(this.Target_Click);
+            // 
             // groupBox2
             // 
             this.groupBox2.Controls.Add(this.groupBox5);
             this.groupBox2.Controls.Add(this.groupBox6);
             this.groupBox2.Controls.Add(this.groupBox4);
             this.groupBox2.Controls.Add(this.groupBox7);
+            this.groupBox2.Controls.Add(this.groupBox8);
             this.groupBox2.Location = new System.Drawing.Point(448, 22);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(258, 236);
@@ -829,5 +860,8 @@
         private System.Windows.Forms.GroupBox groupBox7;
         private System.Windows.Forms.GroupBox groupBox2;
         private System.Windows.Forms.CheckBox SpectralJig;
+        private System.Windows.Forms.GroupBox groupBox8;
+        private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.Button TargetButton;
     }
 }
