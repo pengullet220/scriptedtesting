@@ -361,15 +361,12 @@ namespace EliteMMO.Scripted.Views
             var index = WayPoints.SelectedIndex;
             if (index == -1)
             {
-                if (MainWindow.TESTMODE && MainWindow.STATUS.Contains(@":: Final Fantasy Not Found ::"))
-                {
-                    WayPoints.Items.Add($"WAYPOINT:{0}:{0}:{0}:Target;{"test"}");
-                }
-                else
-                    WayPoints.Items.Add($"WAYPOINT:{ScriptFarmDNC.PlayerInfo.X}:{ScriptFarmDNC.PlayerInfo.Z}:{ScriptFarmDNC.PlayerInfo.Y}:Target;{ScriptFarmDNC.TargetInfo.ID}");
+                // No selection - add new waypoint with target
+                AddTargetNode_Click(sender, e);
             }
             else
             {
+                // Selection exists - append target to existing waypoint
                 var old = (string)WayPoints.Items[index];
                 if (old.Split(':').Length < 4)
                 {
@@ -378,6 +375,18 @@ namespace EliteMMO.Scripted.Views
                 }
                 WayPoints.Items.RemoveAt(index);
                 WayPoints.Items.Insert(index, old + $":Target;{ScriptFarmDNC.TargetInfo.ID}");
+            }
+        }
+        private void AddTargetNode_Click(object sender, EventArgs e)
+        {
+            // Always adds a new waypoint with current target ID (like AddNode but with target)
+            if (MainWindow.TESTMODE && MainWindow.STATUS.Contains(@":: Final Fantasy Not Found ::"))
+            {
+                WayPoints.Items.Add($"WAYPOINT:{0}:{0}:{0}:Target;{"test"}");
+            }
+            else
+            {
+                WayPoints.Items.Add($"WAYPOINT:{ScriptFarmDNC.PlayerInfo.X}:{ScriptFarmDNC.PlayerInfo.Z}:{ScriptFarmDNC.PlayerInfo.Y}:Target;{ScriptFarmDNC.TargetInfo.ID}");
             }
         }
         private void removeNodeToolStripMenuItem_Click(object sender, EventArgs e)
